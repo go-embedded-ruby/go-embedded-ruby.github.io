@@ -144,7 +144,7 @@ jobs:
       # and checked in both directions -- a helper called stubbed that is not,
       # and a stubbed helper this page names nowhere.
       - name: The stated conformance total, the version it was counted at, and the stubbed helpers match rbgo's gate
-        run: go run github.com/go-embedded-ruby/docs/tools/conformancefigure@v0.8.0 --root .
+        run: env "$(go -C "${{ github.workspace }}/tools/conformancefigure" tool -n github.com/go-embedded-ruby/docs/tools/conformancefigure)" --root .
 
       - name: Build landing page
         run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
